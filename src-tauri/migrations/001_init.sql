@@ -1,0 +1,102 @@
+CREATE TABLE IF NOT EXISTS cases (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    case_number TEXT,
+    court_name TEXT NOT NULL,
+    case_type TEXT,
+    police_station TEXT,
+    act_sections TEXT,
+    advocate_name TEXT,
+    advocate_enrollment_no TEXT,
+    filing_date TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS case_parties (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+    role TEXT NOT NULL,
+    full_name TEXT NOT NULL,
+    father_or_husband_name TEXT,
+    age INTEGER,
+    occupation TEXT,
+    address TEXT,
+    sort_order INTEGER DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS generated_documents (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+    template_key TEXT NOT NULL,
+    document_title TEXT NOT NULL,
+    form_payload_json TEXT NOT NULL,
+    output_file_path TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS legal_dictionary (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    category TEXT NOT NULL,
+    hinglish_key TEXT NOT NULL,
+    hindi_value TEXT NOT NULL,
+    usage_count INTEGER DEFAULT 1
+);
+
+-- Seed 48+ common Indian court Hindi/Urdu legal terms
+INSERT INTO legal_dictionary (category, hinglish_key, hindi_value, usage_count) VALUES
+('court', 'mananiya', 'माननीय', 10),
+('court', 'nyayalaya', 'न्यायालय', 10),
+('court', 'nyayadhish', 'न्यायाधीश', 8),
+('court', 'shriman', 'श्रीमान', 9),
+('court', 'jila nyayalaya', 'जिला न्यायालय', 8),
+('court', 'vyavahar nyayadhish', 'व्यवहार न्यायाधीश', 7),
+('court', 'pratham shreni', 'प्रथम श्रेणी', 6),
+('court', 'dwitiya shreni', 'द्वितीय श्रेणी', 6),
+('court', 'mukhya nyayik magistrate', 'मुख्य न्यायिक मजिस्ट्रेट', 6),
+('court', 'satra nyayadhish', 'सत्र न्यायाधीश', 6),
+('party', 'vadi', 'वादी', 10),
+('party', 'prativadi', 'प्रतिवादी', 10),
+('party', 'avedak', 'आवेदक', 9),
+('party', 'anavedak', 'अनावेदक', 8),
+('party', 'pakshkar', 'पक्षकार', 8),
+('party', 'viruddh', 'विरुद्ध', 10),
+('party', 'pitaji', 'पिता', 7),
+('party', 'niwasi', 'निवासी', 9),
+('party', 'umra', 'उम्र', 7),
+('party', 'vyavasay', 'व्यवसाय', 6),
+('party', 'krishi', 'कृषि', 6),
+('document', 'shapathpatra', 'शपथपत्र', 9),
+('document', 'prarthana patra', 'प्रार्थना पत्र', 9),
+('document', 'avedan patra', 'आवेदन-पत्र', 9),
+('document', 'vakalatnama', 'वकालतनामा', 9),
+('document', 'fehrist', 'फेहरिस्त', 9),
+('document', 'nakal arji', 'नकल अर्जी', 9),
+('document', 'pramanit pratilipi', 'प्रमाणित प्रतिलिपि', 8),
+('document', 'dastavez', 'दस्तावेज़', 9),
+('document', 'kagjat', 'कागजात', 8),
+('document', 'mul prati', 'मूल प्रति', 8),
+('document', 'asal', 'असल', 8),
+('document', 'nakal', 'नकल', 8),
+('document', 'chhayaprati', 'छायाप्रति', 8),
+('document', 'pralekh', 'प्रलेख', 7),
+('document', 'abhilekh', 'अभिलेख', 7),
+('legal', 'antargat dhara', 'अंतर्गत धारा', 9),
+('legal', 'thana', 'थाना', 9),
+('legal', 'zila', 'जिला', 9),
+('legal', 'tehsil', 'तहसील', 8),
+('legal', 'dinank', 'दिनांक', 10),
+('legal', 'sthan', 'स्थान', 9),
+('legal', 'hastakshar', 'हस्ताक्षर', 9),
+('legal', 'adhivakta', 'अधिवक्ता', 9),
+('legal', 'mukadma', 'मुकदमा', 8),
+('legal', 'prakaran', 'प्रकरण', 8),
+('legal', 'civil', 'सिविल', 8),
+('legal', 'criminal', 'क्रिमिनल', 8),
+('legal', 'urgent', 'अर्जेन्ट', 8),
+('legal', 'sadharan', 'साधारण', 8),
+('legal', 'peshi', 'पेशी', 7),
+('legal', 'antim adesh', 'अंतिम आदेश', 7),
+('legal', 'nirnay', 'निर्णय', 7),
+('legal', 'dava', 'दावा', 7),
+('legal', 'haan', 'हां', 8),
+('legal', 'nahin', 'नहीं', 8);
