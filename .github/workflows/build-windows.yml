@@ -43,20 +43,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: v1.0.0
-          releaseName: 'Legal Diary v1.0.0 (Windows Installer)'
+          tagName: v1.0.1
+          releaseName: 'Legal Diary v1.0.1 (Windows Installer)'
           releaseBody: |
-            ## Legal Diary — Hindi Legal Document Automation Desktop App (Windows)
+            ## Legal Diary v1.0.1 — Hindi Legal Document Automation Desktop App (Windows)
 
-            **One-Click Install:** Download the `Legal.Diary_1.0.0_x64-setup.exe` file below and double-click to install.
+            **One-Click Install / Upgrade:** Download `Legal.Diary_1.0.1_x64-setup.exe` below and double-click to install. Existing `v1.0.0` case data is automatically preserved.
 
-            ### Included Court Forms
-            1. **Nakal Arji** (`प्रमाणित प्रतिलिपि प्राप्त करने हेतु आवेदन-पत्र`)
-            2. **Fehrist Form** (`फेहरिस्त फार्म`)
-
-            ### Highlights
-            - 100% local SQLite database — zero cloud dependency, zero cost.
-            - Guided Hindi input (Offline legal dictionary + Google Phonetic Transliteration + Voice dictation + Windows Hindi Phonetic guide).
-            - Generates A4 `.docx` files with dynamic merged table cells and opens them directly in MS Word for `Ctrl + P`.
+            ### What's Fixed in v1.0.1
+            - Fixed Windows template resource permissions & MS Word launch (with automatic Windows `CREATE_NO_WINDOW` fallback).
+            - Added clear error/success banners with **"Open in MS Word"** and **"Open Folder"** buttons.
+            - Hardened **MS Word 2007** compatibility (`Mangal` Complex Script `w:cs` defaults and strict OOXML `<w:vMerge>` element ordering).
           releaseDraft: false
           prerelease: false

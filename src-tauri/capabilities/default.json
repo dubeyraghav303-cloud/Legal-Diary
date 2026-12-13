@@ -15,7 +15,9 @@
     {
       "identifier": "fs:allow-read-file",
       "allow": [
+        { "path": "$RESOURCE/resources/templates/**" },
         { "path": "$RESOURCE/templates/**" },
+        { "path": "$RESOURCE/**" },
         { "path": "$DOCUMENT/LegalCases/**" },
         { "path": "$APPDATA/**" }
       ]
@@ -43,13 +45,29 @@
     {
       "identifier": "fs:allow-exists",
       "allow": [
+        { "path": "$RESOURCE/resources/templates/**" },
         { "path": "$RESOURCE/templates/**" },
+        { "path": "$RESOURCE/**" },
         { "path": "$DOCUMENT/LegalCases/**" },
         { "path": "$APPDATA/**" }
       ]
     },
     {
+      "identifier": "fs:allow-stat",
+      "allow": [
+        { "path": "$DOCUMENT/LegalCases/**" },
+        { "path": "$RESOURCE/resources/templates/**" },
+        { "path": "$RESOURCE/templates/**" }
+      ]
+    },
+    {
       "identifier": "opener:allow-open-path",
+      "allow": [
+        { "path": "$DOCUMENT/LegalCases/**" }
+      ]
+    },
+    {
+      "identifier": "opener:allow-reveal-item-in-dir",
       "allow": [
         { "path": "$DOCUMENT/LegalCases/**" }
       ]

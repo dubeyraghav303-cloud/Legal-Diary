@@ -1,6 +1,6 @@
 [package]
 name = "legal-diary"
-version = "1.0.0"
+version = "1.0.1"
 description = "Legal Diary — Hindi Legal Document Automation Desktop App"
 authors = ["Legal Diary"]
 edition = "2021"

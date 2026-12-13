@@ -24,6 +24,23 @@ const OUTPUT_DIR = path.resolve(__dirname, '../src-tauri/resources/templates');
 
 const FONT_NAME = 'Mangal';
 
+const WORD_2007_STYLES = {
+  default: {
+    document: {
+      run: {
+        font: {
+          name: FONT_NAME,
+          ascii: FONT_NAME,
+          hAnsi: FONT_NAME,
+          cs: FONT_NAME,
+          eastAsia: FONT_NAME,
+        },
+        size: 20,
+      },
+    },
+  },
+};
+
 const THIN_BORDER = {
   style: BorderStyle.SINGLE,
   size: 6,
@@ -367,6 +384,7 @@ function buildNakalArjiDocument() {
   });
 
   return new Document({
+    styles: WORD_2007_STYLES,
     sections: [
       {
         properties: {
@@ -582,6 +600,7 @@ function buildFehristFormDocument() {
   });
 
   return new Document({
+    styles: WORD_2007_STYLES,
     sections: [
       {
         properties: {
