@@ -60,4 +60,3 @@ jobs:
             - Generates A4 `.docx` files with dynamic merged table cells and opens them directly in MS Word for `Ctrl + P`.
           releaseDraft: false
           prerelease: false
-          overwriteRelease: true
